@@ -532,7 +532,7 @@ function renderCatalog(){
   $("#searchCount").textContent = `${list.length} paket`;
 
   if(pageItems.length === 0){
-    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">Belum ada paket dengan nama itu, maybe soon :) "<b>${esc(searchQuery)}</b>". Coba nama lain, misalnya YEONJUN atau SOOBIN.</div>`;
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">Tidak ada paket yang cocok dengan pencarian "<b>${esc(searchQuery)}</b>". Coba nama lain, misalnya YEONJUN atau SOOBIN.</div>`;
     $("#pagination").innerHTML = "";
     return;
   }
@@ -664,7 +664,7 @@ function renderPreorder(){
 
         <div class="field" id="fieldName">
           <label>Nama Pembeli <small>* wajib diisi</small></label>
-          <input type="text" id="poName" placeholder="Contoh: Aven" value="${esc(po.name)}" autocomplete="name">
+          <input type="text" id="poName" placeholder="Contoh: Maria Ulfa" value="${esc(po.name)}" autocomplete="name">
           <div class="field-error">Nama pembeli belum diisi.</div>
         </div>
 
