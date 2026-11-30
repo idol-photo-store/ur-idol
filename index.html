@@ -372,11 +372,11 @@ const MEMBERS = [
 ];
 
 const PACKS = [
-  { code: "133", memberId: "yeonjun",    title: "YEONJUN Collection",    count: 5, price: null },
-  { code: "248", memberId: "soobin",     title: "SOOBIN Collection",      count: 5, price: null },
-  { code: "361", memberId: "hueningkai", title: "HUENINGKAI Collection",  count: 5, price: null },
-  { code: "474", memberId: "taehyun",    title: "TAEHYUN Collection",    count: 5, price: null },
-  { code: "587", memberId: "beomgyu",    title: "BEOMGYU Collection",     count: 5, price: null }
+  { code: "133", memberId: "yeonjun",    title: "Mendukung pembelian berkala",    count: 5, price: null },
+  { code: "248", memberId: "soobin",     title: "Mendukung pembelian berkala",      count: 5, price: null },
+  { code: "361", memberId: "hueningkai", title: "Pembelian 1x",  count: 5, price: null },
+  { code: "474", memberId: "taehyun",    title: "Pembelian 1x",    count: 5, price: null },
+  { code: "587", memberId: "beomgyu",    title: "Pembelian 1x",     count: 5, price: null }
 ];
 
 /* ---------------- Utilitas ---------------- */
@@ -664,7 +664,7 @@ function renderPreorder(){
 
         <div class="field" id="fieldName">
           <label>Nama Pembeli <small>* wajib diisi</small></label>
-          <input type="text" id="poName" placeholder="Contoh: Maria Ulfa" value="${esc(po.name)}" autocomplete="name">
+          <input type="text" id="poName" placeholder="Contoh: Aven" value="${esc(po.name)}" autocomplete="name">
           <div class="field-error">Nama pembeli belum diisi.</div>
         </div>
 
