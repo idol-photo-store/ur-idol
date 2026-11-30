@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDOL PHOTO STORE — Koleksi Foto Digital TXT</title>
+<meta name="description" content="IDOL PHOTO STORE: toko foto digital idol TXT (Yeonjun, Soobin, Hueningkai, Taehyun, Beomgyu). Pembelian paket dan custom pre-order melalui WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e0c16'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23c4b5fd' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23c4b5fd'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   IDOL PHOTO STORE — Dark Luxury Theme
+   Palet: hitam pekat / abu gelap + aksen lavender ungu lembut
+   ============================================================ */
+:root{
+  --bg:#08070d;
+  --bg-2:#0d0b16;
+  --bg-3:#14111f;
+  --panel:rgba(255,255,255,.045);
+  --panel-2:rgba(255,255,255,.075);
+  --stroke:rgba(196,181,253,.16);
+  --stroke-strong:rgba(196,181,253,.34);
+  --accent:#c4b5fd;
+  --accent-2:#a78bfa;
+  --accent-deep:#7c5cd6;
+  --text:#f2effc;
+  --muted:#a9a1c8;
+  --muted-2:#7d75a0;
+  --danger:#f2a0b6;
+  --ok:#9fe6c2;
+  --radius:18px;
+  --shadow:0 18px 50px rgba(0,0,0,.45);
+  --serif:"Playfair Display", Georgia, "Times New Roman", serif;
+  --sans:"Outfit", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+::selection{background:rgba(167,139,250,.35);color:#fff}
+
+/* ---------- Dekorasi latar ---------- */
+.bg-decor{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.28}
+.orb-1{width:520px;height:520px;background:#6d4fd0;top:-180px;left:-140px}
+.orb-2{width:460px;height:460px;background:#8b6ee6;bottom:-160px;right:-120px;opacity:.22}
+.orb-3{width:340px;height:340px;background:#4c3a8c;top:40%;left:55%;opacity:.18}
+.bg-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(196,181,253,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(196,181,253,.045) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
+}
+
+.container{width:min(1180px,92%);margin:0 auto}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(10,9,17,.72);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--stroke);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.brand-mark{
+  width:46px;height:46px;flex:0 0 auto;border-radius:14px;
+  background:linear-gradient(145deg,rgba(196,181,253,.22),rgba(124,92,214,.18));
+  border:1px solid var(--stroke-strong);
+  display:grid;place-items:center;
+}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:1.16rem;letter-spacing:.06em;white-space:nowrap}
+.brand-tag{display:block;font-size:.68rem;color:var(--muted);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
+.site-nav{display:flex;align-items:center;gap:8px}
+.site-nav a{
+  padding:9px 16px;border-radius:999px;font-size:.9rem;font-weight:500;color:var(--muted);
+  border:1px solid transparent;transition:all .25s ease;white-space:nowrap;
+}
+.site-nav a:hover{color:var(--text);background:var(--panel)}
+.site-nav a.active{color:var(--text);border-color:var(--stroke-strong);background:var(--panel-2)}
+.nav-cta{
+  background:linear-gradient(135deg,var(--accent-2),var(--accent-deep));
+  color:#160f28 !important;font-weight:600;
+}
+.nav-cta:hover{filter:brightness(1.08)}
+.nav-toggle{display:none;background:var(--panel);border:1px solid var(--stroke);border-radius:12px;width:44px;height:44px;color:var(--text)}
+.nav-toggle span{display:block;width:18px;height:2px;background:var(--text);margin:3px auto;border-radius:2px;transition:.25s}
+
+/* ---------- Konfirmasi usia 18+ ---------- */
+.age-gate{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:22px;background:rgba(6,5,11,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.age-gate.hidden{display:none}
+.age-card{max-width:480px;width:100%;text-align:center;background:rgba(20,17,31,.94);border:1px solid var(--stroke-strong);border-radius:22px;padding:38px 32px;box-shadow:var(--shadow)}
+.age-mark{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:1.35rem;font-weight:700;color:#171026;background:linear-gradient(135deg,var(--accent-2),var(--accent-deep))}
+.age-card h2{font-family:var(--serif);font-size:1.6rem;margin-bottom:12px}
+.age-card p{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.age-card p b{color:var(--text)}
+.age-actions{display:flex;flex-direction:column;gap:12px}
+.age-note{font-size:.76rem;color:var(--muted-2);margin-top:16px}
+#ageDeclineNote{color:var(--danger)}
+
+/* ---------- Loader / transisi halaman ---------- */
+.loader{
+  position:fixed;inset:0;z-index:200;display:grid;place-items:center;gap:18px;
+  background:rgba(8,7,13,.86);backdrop-filter:blur(8px);
+  opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s;
+}
+.loader.show{opacity:1;visibility:visible}
+.loader-ring{width:54px;height:54px;border-radius:50%;border:3px solid rgba(196,181,253,.18);border-top-color:var(--accent);animation:spin .8s linear infinite}
+.loader-text{font-family:var(--serif);letter-spacing:.28em;font-size:.85rem;color:var(--accent)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- View system ---------- */
+.view{display:none;min-height:62vh}
+.view.active{display:block;animation:viewIn .42s ease}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- Hero ---------- */
+.hero{padding:64px 0 40px;text-align:center}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--accent);border:1px solid var(--stroke-strong);border-radius:999px;padding:7px 18px;margin-bottom:22px;background:var(--panel);
+}
+.hero h1{font-family:var(--serif);font-size:clamp(2.1rem,5.4vw,3.7rem);font-weight:700;line-height:1.15}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-tag{font-size:1.02rem;color:var(--muted);margin:16px auto 0;max-width:560px}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.hero-stats{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.hero-stat{text-align:center}
+.hero-stat b{display:block;font-family:var(--serif);font-size:1.7rem;color:var(--accent)}
+.hero-stat span{font-size:.78rem;color:var(--muted-2);letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- Tombol ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:12px 22px;border-radius:12px;font-size:.88rem;font-weight:600;letter-spacing:.02em;
+  border:1px solid transparent;transition:transform .22s ease,box-shadow .22s ease,background .22s ease,color .22s ease;
+}
+.btn-primary{background:linear-gradient(135deg,var(--accent-2),var(--accent-deep));color:#171026;box-shadow:0 10px 26px rgba(124,92,214,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(124,92,214,.42)}
+.btn-ghost{background:var(--panel);border-color:var(--stroke-strong);color:var(--text)}
+.btn-ghost:hover{background:var(--panel-2);transform:translateY(-2px)}
+.btn-wa{background:#2f9e63;color:#fff}
+.btn-wa:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.btn-block{width:100%}
+.btn-sm{padding:9px 15px;font-size:.82rem}
+
+/* ---------- Section heading ---------- */
+.section{padding:38px 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+.section-head h2{font-family:var(--serif);font-size:clamp(1.5rem,3.2vw,2.1rem)}
+.section-head p{color:var(--muted);font-size:.9rem;max-width:520px}
+.overline{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent-2);margin-bottom:8px}
+
+/* ---------- Search ---------- */
+.search-bar{
+  display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--stroke);
+  border-radius:14px;padding:12px 18px;backdrop-filter:blur(10px);margin-bottom:26px;
+}
+.search-bar svg{flex:0 0 auto}
+.search-bar input{flex:1;background:transparent;border:0;outline:0;color:var(--text);font-family:inherit;font-size:.95rem}
+.search-bar input::placeholder{color:var(--muted-2)}
+.search-count{font-size:.78rem;color:var(--muted-2);white-space:nowrap}
+
+/* ---------- Katalog kartu ---------- */
+.catalog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pack-card{
+  background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);
+  overflow:hidden;backdrop-filter:blur(12px);
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;
+  display:flex;flex-direction:column;
+}
+.pack-card:hover{transform:translateY(-6px);border-color:var(--stroke-strong);box-shadow:var(--shadow)}
+.preview-box{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--bg-3)}
+.preview-box img{width:100%;height:100%;object-fit:cover}
+.pack-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pack-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pack-name{font-family:var(--serif);font-size:1.32rem;font-weight:600}
+.pack-sub{font-size:.78rem;color:var(--muted);letter-spacing:.05em}
+.pack-code{
+  font-size:.72rem;font-weight:600;color:var(--accent);border:1px dashed var(--stroke-strong);
+  border-radius:8px;padding:5px 10px;white-space:nowrap;background:rgba(196,181,253,.07);
+}
+.pack-meta{display:flex;gap:16px;color:var(--muted);font-size:.82rem;flex-wrap:wrap}
+.pack-meta b{color:var(--text);font-weight:600}
+.pack-price{font-family:var(--serif);font-size:1.55rem;color:var(--accent);font-weight:700}
+.pack-price small{font-family:var(--sans);font-size:.74rem;color:var(--muted-2);font-weight:400}
+.pack-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.empty-state{text-align:center;padding:60px 20px;color:var(--muted);border:1px dashed var(--stroke);border-radius:var(--radius)}
+
+/* ---------- Pagination ---------- */
+.pagination{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:32px;flex-wrap:wrap}
+.page-btn{
+  min-width:42px;height:42px;border-radius:12px;background:var(--panel);border:1px solid var(--stroke);
+  color:var(--muted);font-weight:600;font-size:.88rem;transition:.22s;
+}
+.page-btn:hover:not(:disabled){color:var(--text);border-color:var(--stroke-strong)}
+.page-btn.active{background:linear-gradient(135deg,var(--accent-2),var(--accent-deep));color:#171026;border-color:transparent}
+.page-btn:disabled{opacity:.35;cursor:not-allowed}
+
+/* ---------- Teaser pre-order ---------- */
+.preorder-teaser{
+  margin:44px 0;border-radius:22px;padding:38px;
+  background:linear-gradient(135deg,rgba(124,92,214,.22),rgba(196,181,253,.08));
+  border:1px solid var(--stroke-strong);backdrop-filter:blur(12px);
+  display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center;
+}
+.preorder-teaser h2{font-family:var(--serif);font-size:1.8rem;margin-bottom:12px}
+.preorder-teaser p{color:var(--muted);font-size:.92rem}
+.teaser-points{display:flex;flex-direction:column;gap:10px;font-size:.86rem;color:var(--text)}
+.teaser-points li{list-style:none;display:flex;gap:10px;align-items:center;color:var(--muted)}
+.teaser-points svg{flex:0 0 auto}
+
+/* ---------- Detail member ---------- */
+.member-hero{display:grid;grid-template-columns:380px 1fr;gap:38px;padding:44px 0 26px;align-items:start}
+.member-photo{
+  border-radius:22px;border:1px solid var(--stroke-strong);overflow:hidden;aspect-ratio:3/4;
+  background:var(--bg-3);box-shadow:var(--shadow);position:relative;
+}
+.member-photo img{width:100%;height:100%;object-fit:cover}
+.member-id-tag{position:absolute;bottom:14px;left:14px;background:rgba(8,7,13,.66);border:1px solid var(--stroke);border-radius:10px;padding:6px 12px;font-size:.74rem;color:var(--accent);letter-spacing:.08em}
+.member-info h1{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15}
+.member-stage{font-size:.92rem;letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin:8px 0 20px}
+.bio-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.bio-item{background:var(--panel);border:1px solid var(--stroke);border-radius:14px;padding:14px 16px}
+.bio-item label{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);margin-bottom:5px}
+.bio-item span{font-size:.94rem;font-weight:500}
+.position-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.chip{font-size:.78rem;padding:6px 14px;border-radius:999px;border:1px solid var(--stroke-strong);background:rgba(196,181,253,.08);color:var(--accent)}
+.member-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.detail-block{margin:30px 0}
+.detail-block h3{font-family:var(--serif);font-size:1.25rem;margin-bottom:12px;color:var(--accent)}
+.detail-block p{color:var(--muted);font-size:.94rem;margin-bottom:12px}
+.career-timeline{position:relative;margin-top:14px;padding-left:26px}
+.career-timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--stroke-strong)}
+.tl-item{position:relative;padding:0 0 20px 12px}
+.tl-item::before{content:"";position:absolute;left:-25px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--accent-deep);border:2px solid var(--bg)}
+.tl-item b{display:block;font-size:.92rem}
+.tl-item span{font-size:.84rem;color:var(--muted)}
+
+/* ---------- Pre-order form ---------- */
+.preorder-wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:30px;padding:40px 0}
+.form-card,.summary-card{background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);backdrop-filter:blur(12px);padding:28px}
+.form-card h2,.summary-card h2{font-family:var(--serif);font-size:1.45rem;margin-bottom:6px}
+.form-card .sub{color:var(--muted);font-size:.86rem;margin-bottom:22px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:.82rem;font-weight:600;margin-bottom:8px;color:var(--text)}
+.field label small{color:var(--muted-2);font-weight:400}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--bg-2);border:1px solid var(--stroke);border-radius:12px;
+  color:var(--text);padding:12px 15px;font-family:inherit;font-size:.92rem;outline:0;transition:border-color .2s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent-2)}
+.field textarea{resize:vertical;min-height:88px}
+.field.invalid input,.field.invalid select{border-color:var(--danger)}
+.field-error{display:none;font-size:.78rem;color:var(--danger);margin-top:6px}
+.field.invalid .field-error{display:block}
+.qty-row{display:flex;gap:10px;align-items:stretch}
+.qty-stepper{display:flex;align-items:center;background:var(--bg-2);border:1px solid var(--stroke);border-radius:12px}
+.qty-stepper button{width:46px;background:transparent;border:0;color:var(--accent);font-size:1.25rem}
+.qty-stepper input{border:0 !important;background:transparent !important;text-align:center;width:74px;font-weight:600}
+.qty-hint{font-size:.76rem;color:var(--muted-2);margin-top:7px}
+.qty-hint.warn{color:var(--danger)}
+.summary-card{position:sticky;top:96px}
+.summary-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed var(--stroke);font-size:.88rem;color:var(--muted)}
+.summary-row b{color:var(--text)}
+.summary-total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 6px}
+.summary-total b{font-family:var(--serif);font-size:1.8rem;color:var(--accent)}
+.summary-note{font-size:.76rem;color:var(--muted-2);margin-top:14px;line-height:1.55}
+.form-alert{display:none;background:rgba(242,160,182,.1);border:1px solid rgba(242,160,182,.35);color:var(--danger);border-radius:12px;padding:12px 16px;font-size:.84rem;margin-bottom:18px}
+.form-alert.show{display:block}
+
+/* ---------- Toast ---------- */
+.toast-wrap{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:10px;align-items:center;width:min(92vw,460px)}
+.toast{
+  background:rgba(20,17,31,.94);border:1px solid var(--stroke-strong);color:var(--text);
+  padding:13px 20px;border-radius:14px;font-size:.86rem;backdrop-filter:blur(12px);
+  box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;
+  animation:toastIn .3s ease;max-width:100%;
+}
+.toast.error{border-color:rgba(242,160,182,.5)}
+.toast.ok{border-color:rgba(159,230,194,.45)}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---------- Tombol kembali ke atas ---------- */
+.to-top{
+  position:fixed;right:22px;bottom:22px;z-index:90;width:48px;height:48px;border-radius:14px;
+  background:linear-gradient(135deg,var(--accent-2),var(--accent-deep));color:#171026;border:0;
+  display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(12px);transition:.28s;
+  box-shadow:0 12px 28px rgba(124,92,214,.4);
+}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{transform:translateY(-3px)}
+
+/* ---------- Footer ---------- */
+.site-footer{margin-top:60px;border-top:1px solid var(--stroke);background:rgba(13,11,22,.6);backdrop-filter:blur(10px)}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding:44px 0 30px}
+.footer-brand p{color:var(--muted);font-size:.84rem;margin-top:12px;max-width:300px}
+.footer-col h4{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.footer-col a,.footer-col li{display:block;color:var(--muted);font-size:.84rem;margin-bottom:9px;list-style:none}
+.footer-col a:hover{color:var(--text)}
+.footer-bottom{border-top:1px solid var(--stroke);padding:18px 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted-2);font-size:.78rem}
+
+/* ---------- Reveal on scroll (hanya aktif bila JS siap; fallback tetap terlihat) ---------- */
+body.js-reveal .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+body.js-reveal .reveal.in{opacity:1;transform:none}
+
+/* ---------- Responsif ---------- */
+@media (max-width:980px){
+  .catalog-grid{grid-template-columns:repeat(2,1fr)}
+  .member-hero{grid-template-columns:300px 1fr;gap:26px}
+  .preorder-wrap{grid-template-columns:1fr}
+  .summary-card{position:static}
+  .preorder-teaser{grid-template-columns:1fr;padding:28px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  .nav-toggle{display:block}
+  .site-nav{
+    position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;
+    background:rgba(13,11,22,.97);border-bottom:1px solid var(--stroke);padding:12px 4%;gap:6px;
+    display:none;
+  }
+  .site-nav.open{display:flex}
+  .site-nav a{padding:13px 16px}
+  .brand-tag{display:none}
+  .catalog-grid{grid-template-columns:1fr}
+  .member-hero{grid-template-columns:1fr}
+  .member-photo{max-width:340px;margin:0 auto}
+  .bio-grid{grid-template-columns:1fr}
+  .hero{padding:42px 0 26px}
+  .pack-actions{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .preorder-teaser{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<div class="bg-decor" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- Loader -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-ring"></div>
+  <div class="loader-text">IDOL PHOTO STORE</div>
+</div>
+
+<!-- Konfirmasi usia 18+ (muncul sekali per perangkat) -->
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+  <div class="age-card">
+    <div class="age-mark">18+</div>
+    <h2 id="ageTitle">Konfirmasi Usia</h2>
+    <p>IDOL PHOTO STORE hanya dapat diakses oleh pengunjung yang berusia <b>18 tahun ke atas</b>. Dengan menekan tombol di bawah, kamu menyatakan sudah memenuhi ketentuan usia tersebut.</p>
+    <div class="age-actions">
+      <button type="button" class="btn btn-primary" id="ageAccept">Saya 18 Tahun ke Atas · Masuk Toko</button>
+      <button type="button" class="btn btn-ghost" id="ageDecline">Belum / Keluar</button>
+    </div>
+    <p class="age-note" id="ageDeclineNote" hidden>Maaf, toko ini hanya untuk pengunjung 18 tahun ke atas. Silakan tutup halaman ini jika belum memenuhi syarat.</p>
+    <p class="age-note">Konfirmasi ini diingat otomatis satu kali di perangkat ini.</p>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="#/home" aria-label="IDOL PHOTO STORE beranda">
+      <span class="brand-mark">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 8h3l1.4-2.2h7.2L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/>
+          <circle cx="12" cy="13.5" r="3.6"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">IDOL PHOTO STORE</span>
+        <span class="brand-tag">Your Favorite Idol, Your Favorite Collection.</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav">
+      <a href="#/home" data-nav="home">Katalog Foto</a>
+      <a href="#/preorder" data-nav="preorder">Custom Pre-Order</a>
+      <a href="#" class="nav-cta" id="navWhatsapp">Chat WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="view-home" class="view" aria-label="Katalog utama"></section>
+  <section id="view-member" class="view" aria-label="Detail idol"></section>
+  <section id="view-preorder" class="view" aria-label="Custom pre-order"></section>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#/home">
+          <span class="brand-mark">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 8h3l1.4-2.2h7.2L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/>
+              <circle cx="12" cy="13.5" r="3.6"/>
+            </svg>
+          </span>
+          <span>
+            <span class="brand-name">IDOL PHOTO STORE</span>
+          </span>
+        </a>
+        <p>Your Favorite Idol, Your Favorite Collection. Toko foto digital karya sendiri untuk para MOA — pembayaran dan konfirmasi dilakukan langsung melalui WhatsApp pemilik toko.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Katalog</h4>
+        <ul>
+          <li><a href="#/home">Semua Paket Foto</a></li>
+          <li><a href="#/preorder">Custom Pre-Order</a></li>
+          <li><a href="#/home">Harga Foto Digital</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informasi Harga</h4>
+        <ul>
+          <li>Harga per foto: Rp200</li>
+          <li>Paket 5 foto: Rp1.000</li>
+          <li>Pre-order: biaya effort Rp1.000</li>
+          <li>Pre-order maks. 100 foto</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Pemesanan</h4>
+        <ul>
+          <li>Pilih paket atau isi form pre-order</li>
+          <li>Klik tombol checkout</li>
+          <li>Pesan otomatis terbuka di WhatsApp</li>
+          <li>Konfirmasi & pembayaran via WhatsApp</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="footerYear">2026</span> IDOL PHOTO STORE. Seluruh foto digital adalah karya uploader / toko.</span>
+      <span>TOMORROW X TOGETHER · Yeonjun · Soobin · Beomgyu · Taehyun · Hueningkai</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Kembali ke atas">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script>
+/* ==================================================================
+   BAGIAN 1 — PENGATURAN PEMILIK WEBSITE (EDIT BAGIAN INI SAJA)
+   ------------------------------------------------------------------
+   Cara mengelola toko tanpa menyentuh kode lain:
+   1. Ganti nomor WhatsApp pada CONFIG.whatsappNumber (format internasional tanpa + dan tanpa spasi, contoh: 6281234567890).
+   2. Ubah harga: CONFIG.pricePerPhoto (harga per foto), CONFIG.packPrice (harga paket), CONFIG.effortFee (biaya effort pre-order).
+   3. Foto detail member: isi field photo dengan path file lokal, contoh "assets/photos/yeonjun.jpg".
+      Jika dikosongkan "", akan memakai placeholder bawaan (siluet) yang siap diganti.
+   4. Foto preview katalog: isi field preview, contoh "assets/previews/yeonjun.jpg". Foto tampil jelas di kartu katalog.
+   5. Menambah koleksi/paket: tambahkan satu objek baru di array PACKS (field memberId harus cocok dengan id member).
+   6. Kode paket & nama paket ada pada masing-masing objek PACKS.
+   ================================================================== */
+
+/* === CONFIG DATA === */
+/* ============================================================
+   PENGATURAN TOKO — ubah nilai di bawah sesuai kebutuhan.
+   ============================================================ */
+const CONFIG = {
+  storeName: "IDOL PHOTO STORE",
+  tagline: "Your Favorite Idol, Your Favorite Collection.",
+  // Nomor WhatsApp pemilik: format internasional, tanpa tanda + dan tanpa spasi.
+  // Contoh Indonesia: 6281234567890
+  whatsappNumber: "6281234567890",
+  pricePerPhoto: 200,   // Rp200 per foto
+  packPrice: 1000,      // Rp1.000 per paket isi 5 foto
+  photosPerPack: 5,
+  effortFee: 1000,      // Biaya effort pre-order Rp1.000 per pesanan
+  minOrder: 1,          // Minimal foto pre-order
+  maxOrder: 100,        // Maksimal foto pre-order
+  packsPerPage: 5       // Maksimal kartu paket per halaman katalog
+};
+
+/* ============================================================
+   DATA MEMBER TXT
+   photo       : path foto besar di halaman detail, contoh "assets/photos/yeonjun.jpg".
+                 Kosongkan "" untuk memakai placeholder bawaan (siluet) siap-ganti.
+   preview     : path foto kartu di katalog, contoh "assets/previews/yeonjun.jpg".
+                 Foto ditampilkan jelas pada kartu katalog (tidak diburamkan).
+   ============================================================ */
+const MEMBERS = [
+  {
+    id: "yeonjun",
+    stage: "YEONJUN",
+    fullName: "Choi Yeon-jun (최연준)",
+    birthDate: "13 September 1999",
+    birthPlace: "Bundang, Seongnam, Gyeonggi-do, Korea Selatan",
+    position: ["Penari Utama", "Rapper Utama", "Vokal"],
+    accent: "#a78bfa",
+    photo: "",
+    preview: "",
+    bio: "Choi Yeon-jun (최연준), dikenal mononim sebagai Yeonjun, adalah member tertua TXT yang pertama kali diperkenalkan publik oleh Big Hit Entertainment pada 10 Januari 2019. Ia lahir di Bundang, Seongnam, Provinsi Gyeonggi-do, dan pernah tinggal di Amerika Serikat selama sekitar dua tahun untuk belajar bahasa Inggris sebelum kembali ke Korea Selatan. Setelah lulus dari Korean Arts High School, ia melanjutkan pendidikan di Global Cyber University.",
+    personality: "Di atas panggung Yeonjun tampil penuh percaya diri dan karismatik dengan gerakan tari yang tajam serta kontrol panggung yang kuat. Di luar panggung ia pribadi yang ekspresif, menyukai fashion dan seni pertunjukan, serta hangat serta perhatian terhadap anggota dan penggemar. Ia dikenal sebagai perfomer serba bisa yang menyanyi, rap, dan menari.",
+    career: [
+      { year: "10 Jan 2019", text: "Member pertama TXT yang diperkenalkan publik lewat konten Big Hit Entertainment." },
+      { year: "4 Mar 2019", text: "Debut bersama TXT melalui mini album The Dream Chapter: STAR dengan judul utama 'Crown'." },
+      { year: "2019–2021", text: "Membangun reputasi sebagai dancer utama lewat rangkaian album The Dream Chapter dan The Chaos Chapter." },
+      { year: "2022–2023", text: "Bersama TXT tampil di Lollapalooza Chicago; The Name Chapter: TEMPTATION debut di peringkat No.1 Billboard 200." }
+    ]
+  },
+  {
+    id: "soobin",
+    stage: "SOOBIN",
+    fullName: "Choi Soo-bin (최수빈)",
+    birthDate: "5 Desember 2000",
+    birthPlace: "Sangnok-gu, Ansan, Gyeonggi-do, Korea Selatan",
+    position: ["Pemimpin (Leader)", "Vokal", "Rapper", "Penari"],
+    accent: "#c4b5fd",
+    photo: "",
+    preview: "",
+    bio: "Choi Soo-bin (최수빈) adalah pemimpin TXT, lahir di Ansan, Provinsi Gyeonggi-do, pada 5 Desember 2000. Ia menempuh pendidikan di Hanlim Multi Art School dan merupakan anggota dengan tinggi badan tertinggi di grup. Sebagai leader, ia mengoordinasikan lima anggota sejak era debut hingga tur dunia.",
+    personality: "Soobin memiliki sifat yang tenang, lembut, dan perhatian. Ia suka membaca buku serta mendengarkan musik, dan dikenal sebagai sosok yang pemalu namun hangat bersama penggemar. Perannya sebagai leader terlihat dari cara ia mendukung anggota dan menjaga suasana grup tetap stabil.",
+    career: [
+      { year: "4 Mar 2019", text: "Debut sekaligus ditunjuk sebagai pemimpin TXT pada mini album The Dream Chapter: STAR." },
+      { year: "2020", text: "Menjadi MC tetap program KBS Music Bank bersama Arin dari Oh My Girl." },
+      { year: "2021–2022", text: "Memimpin grup melalui album The Chaos Chapter: FREEZE dan minisode 2: Thursday's Child." },
+      { year: "2023", text: "Bersama TXT meraih posisi No.1 Billboard 200 dan menjadi headliner Lollapalooza 2023." }
+    ]
+  },
+  {
+    id: "beomgyu",
+    stage: "BEOMGYU",
+    fullName: "Choi Beom-gyu (최범규)",
+    birthDate: "13 Maret 2001",
+    birthPlace: "Daegu, Korea Selatan",
+    position: ["Vokal", "Penari", "Rapper", "Visual"],
+    accent: "#b39dff",
+    photo: "",
+    preview: "",
+    bio: "Choi Beom-gyu (최범규) lahir di Daegu, Korea Selatan, pada 13 Maret 2001. Ia direkrut lewat casting yang datang langsung ke Daegu, lalu menempuh pendidikan di Hanlim Multi Art School. Dalam TXT ia mengisi garis vokal, penari, rap, dan menjadi salah satu visual grup.",
+    personality: "Beomgyu tampil ceria, ekspresif, dan energik, terutama di variety show dan konten TO DO X TXT; ia sering menjadi pencair suasana yang membuat anggota tertawa. Di balik kesannya yang jenaka, ia kreatif dan sensitif, menyukai musik dari berbagai genre serta pandai memainkan gitar.",
+    career: [
+      { year: "2018–2019", text: "Menerima casting dari Big Hit Entertainment saat masih di Daegu sebelum debut." },
+      { year: "4 Mar 2019", text: "Debut bersama TXT dengan peran vokal, penari, rapper, dan visual." },
+      { year: "2020–2022", text: "Aktif di berbagai variety show dan konten resmi grup berkat karakter yang mudah diingat." },
+      { year: "2023", text: "Mengikuti promosi The Name Chapter: TEMPTATION dan tur dunia TXT yang menembus Billboard 200." }
+    ]
+  },
+  {
+    id: "taehyun",
+    stage: "TAEHYUN",
+    fullName: "Kang Tae-hyun (강태현)",
+    birthDate: "5 Februari 2002",
+    birthPlace: "Seoul, Korea Selatan",
+    position: ["Vokal Utama", "Rapper", "Penari"],
+    accent: "#9678e8",
+    photo: "",
+    preview: "",
+    bio: "Kang Tae-hyun (강태현) lahir di Seoul, Korea Selatan, pada 5 Februari 2002. Ia menempuh pendidikan di Hanlim Multi Art School dan dikenal sebagai vokal utama TXT yang mengandalkan nada stabil serta kekuatan vokal pada lagu-lagu utama grup.",
+    personality: "Taehyun dikenal tekun, disiplin, dan bijaksana. Ia gemar olahraga dan menjaga kebugaran, serta kerap memberi masukan yang tulus kepada anggota dan penggemar. Pola pikirnya analitis membuatnya menjadi salah satu pendengar dan penasihat yang dapat diandalkan di dalam grup.",
+    career: [
+      { year: "4 Mar 2019", text: "Debut sebagai salah satu tulang punggung vokal TXT." },
+      { year: "2020–2021", text: "Menjadi suara utama pada deretan title track dan album repackage The Dream Chapter serta The Chaos Chapter." },
+      { year: "2022", text: "Bersama TXT menjadi grup K-pop pertama yang tampil di panggung Lollapalooza Chicago." },
+      { year: "2023–kini", text: "Terus mengisi vokal utama pada album terbaru dan mengikuti rangkaian tur dunia TXT." }
+    ]
+  },
+  {
+    id: "hueningkai",
+    stage: "HUENINGKAI",
+    fullName: "Kai Kamal Huening (휴닝카이)",
+    birthDate: "14 Agustus 2002",
+    birthPlace: "Honolulu, Hawaii, Amerika Serikat",
+    position: ["Vokal", "Rapper", "Penari", "Maknae (Termuda)"],
+    accent: "#c8b6ff",
+    photo: "",
+    preview: "",
+    bio: "Kai Kamal Huening, dikenal mononim sebagai Huening Kai (휴닝카이), lahir di Honolulu, Hawaii, Amerika Serikat, pada 14 Agustus 2002 dan merupakan maknae—member termuda—TXT. Ia tumbuh dalam lingkungan multibudaya dan fasih berbahasa Inggris serta Korea; salah satu saudara perempuannya, Bahiyyih, merupakan anggota grup Kep1er. Ia bergabung dengan Big Hit melalui proses audisi dan casting.",
+    personality: "Huening Kai bersifat ceria, ramah, dan memiliki senyum hangat yang menjadi ciri khasnya. Ia menyukai musik dan memainkan beberapa instrumen, serta membawa energi positif yang menghibur anggota. Sebagai maknae ia berkembang cepat menjadi all-rounder yang bisa mengisi vokal, rap, dan tarian.",
+    career: [
+      { year: "2018", text: "Mengikuti audisi K-pop Star dan kemudian menerima casting Big Hit Entertainment." },
+      { year: "4 Mar 2019", text: "Debut sebagai maknae TXT melalui mini album The Dream Chapter: STAR." },
+      { year: "2021–2022", text: "Berkembang di bidang vokal, rap, dan tari lewat album The Chaos Chapter dan minisode 2: Thursday's Child." },
+      { year: "2023", text: "Bersama TXT meraih kesuksesan Billboard 200 No.1 dan mengikuti tur dunia internasional." }
+    ]
+  }
+];
+
+/* ============================================================
+   DATA PAKET FOTO
+   code    : kode paket unik (dipakai di pesan WhatsApp)
+   memberId: harus sama dengan id pada array MEMBERS
+   count   : jumlah foto dalam paket (default CONFIG.photosPerPack)
+   price   : opsional; kosongkan agar memakai CONFIG.packPrice
+   Untuk menambah koleksi baru: salin satu objek lalu ubah nilainya.
+   ============================================================ */
+const PACKS = [
+  { code: "133", memberId: "yeonjun",   title: "YEONJUN Collection",   count: 5, price: null },
+  { code: "248", memberId: "soobin",    title: "SOOBIN Collection",    count: 5, price: null },
+  { code: "361", memberId: "hueningkai", title: "HUENINGKAI Collection", count: 5, price: null },
+  { code: "474", memberId: "taehyun",   title: "TAEHYUN Collection",    count: 5, price: null },
+  { code: "587", memberId: "beomgyu",   title: "BEOMGYU Collection",    count: 5, price: null }
+];
+
+/* ==================================================================
+   BAGIAN 2 — MESIN APLIKASI (Jangan diubah kecuali Anda paham JS)
+   ================================================================== */
+
+/* ---------------- Utilitas dasar ---------------- */
+const $  = (s, el=document) => el.querySelector(s);
+const $a = (s, el=document) => Array.from(el.querySelectorAll(s));
+const rupiah = n => "Rp" + new Intl.NumberFormat("id-ID").format(Math.round(n));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const getMember = id => MEMBERS.find(m => m.id === id);
+const memberPack = id => PACKS.find(p => p.memberId === id);
+const packPrice = p => (typeof p.price === "number" ? p.price : CONFIG.packPrice);
+
+/* ---------------- Placeholder foto bawaan (siluet elegan) ----------------
+   Ganti foto asli lewat field `photo` / `preview` di bagian DATA MEMBER.
+   Placeholder ini hanya tampil bila path foto kosong atau belum ada filenya. */
+function placeholderSVG(member){
+  const c1 = member ? member.accent : "#a78bfa";
+  const label = member ? member.stage : "IDOL";
+  const svg =
+`<svg xmlns='http://www.w3.org/2000/svg' width='640' height='854' viewBox='0 0 640 854'>
+  <defs>
+    <linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
+      <stop offset='0' stop-color='${c1}' stop-opacity='.30'/>
+      <stop offset='1' stop-color='#171226' stop-opacity='.95'/>
+    </linearGradient>
+    <radialGradient id='r' cx='50%' cy='36%' r='58%'>
+      <stop offset='0' stop-color='${c1}' stop-opacity='.55'/>
+      <stop offset='1' stop-color='${c1}' stop-opacity='0'/>
+    </radialGradient>
+  </defs>
+  <rect width='640' height='854' fill='#14111f'/>
+  <rect width='640' height='854' fill='url(#g)'/>
+  <ellipse cx='320' cy='330' rx='270' ry='310' fill='url(#r)'/>
+  <circle cx='320' cy='300' r='122' fill='none' stroke='${c1}' stroke-opacity='.42' stroke-width='2' stroke-dasharray='5 11'/>
+  <circle cx='320' cy='302' r='82' fill='${c1}' fill-opacity='.30'/>
+  <path d='M168 662c24-124 90-186 152-186s128 62 152 186z' fill='${c1}' fill-opacity='.16' stroke='${c1}' stroke-opacity='.5' stroke-width='3'/>
+  <text x='320' y='566' text-anchor='middle' font-family='Georgia,serif' font-size='46' letter-spacing='12' fill='${c1}' fill-opacity='.92'>${label}</text>
+  <text x='320' y='614' text-anchor='middle' font-family='Arial,sans-serif' font-size='17' letter-spacing='3' fill='#d8ccff' fill-opacity='.62'>FOTO DIGITAL — SIAP DIGANTI</text>
+</svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+const PH = {};
+MEMBERS.forEach(m => { PH[m.id] = placeholderSVG(m); });
+
+function photoHTML(member, opts={}){
+  const cls = opts.cls || "";
+  const src = opts.usePreview ? (member.preview || member.photo) : (member.photo || member.preview);
+  if(!src){
+    return `<img src="${PH[member.id]}" class="${cls}" alt="${esc(member.stage)}">`;
+  }
+  return `<img src="${esc(src)}" data-ph="${member.id}" class="${cls}" alt="${esc(member.stage)}"
+    onerror="this.onerror=null;this.src=window.__PH__[this.dataset.ph]">`;
+}
+window.__PH__ = PH;
+
+/* ---------------- WhatsApp ---------------- */
+function openWA(message){
+  const url = "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent(message);
+  window.open(url, "_blank", "noopener");
+}
+function waPack(pack){
+  const m = getMember(pack.memberId);
+  const msg = [
+    `Halo, aku ingin membeli foto di ${CONFIG.storeName}.`,
+    `Nama Idol: ${m.stage}`,
+    `Kode Paket: ${pack.code}`,
+    `Jumlah Foto: ${pack.count}`,
+    `Harga: ${rupiah(packPrice(pack))}`
+  ].join("\n");
+  openWA(msg);
+}
+
+/* ---------------- Toast notifikasi ---------------- */
+function toast(message, type="info"){
+  const wrap = $("#toastWrap");
+  const el = document.createElement("div");
+  el.className = "toast" + (type==="error" ? " error" : type==="ok" ? " ok" : "");
+  el.textContent = message;
+  wrap.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity .3s"; setTimeout(() => el.remove(), 320); }, 3200);
+}
+
+/* ---------------- Loader & transisi halaman ---------------- */
+const loader = $("#loader");
+let loaderTimer;
+function showLoader(){ clearTimeout(loaderTimer); loader.classList.add("show"); }
+function hideLoader(){ loaderTimer = setTimeout(() => loader.classList.remove("show"), 280); }
+
+/* ---------------- State katalog ---------------- */
+let currentPage = 1;
+let searchQuery = "";
+
+function filteredPacks(){
+  const q = searchQuery.trim().toLowerCase();
+  if(!q) return PACKS.slice();
+  return PACKS.filter(p => {
+    const m = getMember(p.memberId);
+    return [m.stage, m.fullName, p.title, p.code, m.id].join(" ").toLowerCase().includes(q);
+  });
+}
+
+/* ---------------- Render: Halaman utama / katalog ---------------- */
+function renderHome(){
+  const catalogEl = $("#view-home");
+  catalogEl.innerHTML = `
+  <section class="hero container">
+    <span class="hero-eyebrow">Koleksi Foto Digital · TOMORROW X TOGETHER</span>
+    <h1>IDOL <em>Photo</em> Store</h1>
+    <p class="hero-tag">${esc(CONFIG.tagline)} Karya foto digital eksklusif lima member TXT, dikirim langsung dan dipesan melalui WhatsApp.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#catalog">Jelajahi Koleksi</a>
+      <a class="btn btn-ghost" href="#/preorder">Custom Pre-Order</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>5</b><span>Member TXT</span></div>
+      <div class="hero-stat"><b>5</b><span>Foto / Paket</span></div>
+      <div class="hero-stat"><b>${rupiah(CONFIG.pricePerPhoto)}</b><span>Per Foto</span></div>
+      <div class="hero-stat"><b>100</b><span>Foto Maks. Pre-Order</span></div>
+    </div>
+  </section>
+
+  <section class="section container" id="catalog">
+    <div class="section-head">
+      <div>
+        <div class="overline">Catalog</div>
+        <h2>Paket Koleksi Foto Idol</h2>
+      </div>
+      <p>Setiap paket berisi 5 foto digital dengan harga ${rupiah(CONFIG.packPrice)}. Klik VIEW COLLECTION pada kartu untuk membuka halaman biodata lengkap idol.</p>
+    </div>
+
+    <div class="search-bar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a9a1c8" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" id="searchInput" placeholder="Cari nama idol, contoh: YEONJUN / SOOBIN / HUENINGKAI ..." value="${esc(searchQuery)}">
+      <span class="search-count" id="searchCount"></span>
+    </div>
+
+    <div class="catalog-grid" id="catalogGrid"></div>
+    <div class="pagination" id="pagination"></div>
+  </section>
+
+  <section class="container">
+    <div class="preorder-teaser reveal">
+      <div>
+        <div class="overline">Custom Pre-Order</div>
+        <h2>Pesan foto sesuai jumlah yang kamu inginkan</h2>
+        <p>Butuh foto dalam jumlah banyak? Isi formulir pre-order: harga dihitung otomatis ${rupiah(CONFIG.pricePerPhoto)} per foto ditambah biaya effort ${rupiah(CONFIG.effortFee)} per pesanan, minimal ${CONFIG.minOrder} dan maksimal ${CONFIG.maxOrder} foto.</p>
+      </div>
+      <ul class="teaser-points">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Pilih lima member TXT, atau tulis nama idol lain sendiri</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Rincian harga muncul langsung saat jumlah diubah</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Pesan otomatis terkirim ke WhatsApp pemilik toko</li>
+        <li><a class="btn btn-primary btn-sm" href="#/preorder" style="margin-top:8px">Isi Form Pre-Order</a></li>
+      </ul>
+    </div>
+  </section>`;
+
+  renderCatalog();
+
+  $("#searchInput").addEventListener("input", e => {
+    searchQuery = e.target.value;
+    currentPage = 1;
+    renderCatalog();
+  });
+}
+
+function renderCatalog(){
+  const list = filteredPacks();
+  const perPage = CONFIG.packsPerPage;
+  const totalPages = Math.max(1, Math.ceil(list.length / perPage));
+  if(currentPage > totalPages) currentPage = totalPages;
+  const pageItems = list.slice((currentPage-1)*perPage, currentPage*perPage);
+  const grid = $("#catalogGrid");
+
+  $("#searchCount").textContent = `${list.length} paket`;
+
+  if(pageItems.length === 0){
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">Tidak ada paket yang cocok dengan pencarian "<b>${esc(searchQuery)}</b>". Coba nama lain, misalnya YEONJUN atau SOOBIN.</div>`;
+    $("#pagination").innerHTML = "";
+    return;
+  }
+
+  grid.innerHTML = pageItems.map((pack, idx) => {
+    const m = getMember(pack.memberId);
+    return `
+    <article class="pack-card reveal" data-member="${m.id}" tabindex="0" role="button" aria-label="Lihat detail ${esc(m.stage)}">
+      <div class="preview-box">
+        ${photoHTML(m, {usePreview:true, cls:""})}
+      </div>
+      <div class="pack-body">
+        <div class="pack-top">
+          <div>
+            <div class="pack-name">${esc(m.stage)}</div>
+            <div class="pack-sub">${esc(pack.title)}</div>
+          </div>
+          <span class="pack-code">CODE ${esc(pack.code)}</span>
+        </div>
+        <div class="pack-meta">
+          <span>Isi: <b>${pack.count} foto</b></span>
+          <span>Harga: <b>${rupiah(packPrice(pack))}</b></span>
+        </div>
+        <div class="pack-price">${rupiah(packPrice(pack))} <small>/ paket</small></div>
+        <div class="pack-actions">
+          <button class="btn btn-ghost btn-sm" data-view-member="${m.id}">VIEW COLLECTION</button>
+          <button class="btn btn-primary btn-sm" data-checkout-pack="${PACKS.indexOf(pack)}">Checkout</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+
+  /* Delegasi aksi kartu */
+  $a("#catalogGrid .pack-card").forEach(card => {
+    card.addEventListener("click", e => {
+      if(e.target.closest("[data-checkout-pack]")) return;
+      location.hash = "/member/" + card.dataset.member;
+    });
+    card.addEventListener("keydown", e => {
+      if(e.key === "Enter") location.hash = "/member/" + card.dataset.member;
+    });
+  });
+  $a("#catalogGrid [data-checkout-pack]").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const pack = PACKS[Number(btn.dataset.checkoutPack)];
+      if(!pack) return;
+      waPack(pack);
+      toast("Membuka WhatsApp untuk paket " + getMember(pack.memberId).stage + " ...", "ok");
+    });
+  });
+
+  /* Pagination */
+  const pg = $("#pagination");
+  let html = `<button class="page-btn" data-page="prev" ${currentPage===1?"disabled":""}>‹</button>`;
+  for(let i=1;i<=totalPages;i++){
+    html += `<button class="page-btn ${i===currentPage?"active":""}" data-page="${i}">${i}</button>`;
+  }
+  html += `<button class="page-btn" data-page="next" ${currentPage===totalPages?"disabled":""}>›</button>`;
+  pg.innerHTML = html;
+  $a("#pagination .page-btn").forEach(b => b.addEventListener("click", () => {
+    const v = b.dataset.page;
+    if(v === "prev") currentPage = Math.max(1, currentPage-1);
+    else if(v === "next") currentPage = Math.min(totalPages, currentPage+1);
+    else currentPage = Number(v);
+    renderCatalog();
+    $("#catalog").scrollIntoView({behavior:"smooth", block:"start"});
+  }));
+}
+
+/* ---------------- Router hash ---------------- */
+function parseRoute(){
+  const raw = location.hash.replace(/^#\/?/, "");
+  const [path, qs] = raw.split("?");
+  const [name, param] = path.split("/");
+  const query = Object.fromEntries(new URLSearchParams(qs || ""));
+  return { name: name || "home", param: param || "", query };
+}
+function renderRoute(){
+  const r = parseRoute();
+  $("#toastWrap").innerHTML = "";
+  $a(".view").forEach(v => v.classList.remove("active"));
+  if(r.name === "member"){
+    $("#view-member").classList.add("active");
+    renderMember(r.param);
+  } else if(r.name === "preorder"){
+    $("#view-preorder").classList.add("active");
+    renderPreorder(r.query.id || "");
+  } else {
+    $("#view-home").classList.add("active");
+    renderHome();
+  }
+  $a(".site-nav a[data-nav]").forEach(a => {
+    a.classList.toggle("active", a.dataset.nav === (r.name === "member" ? "home" : r.name));
+  });
+  observeReveals();
+}
+function navigate(){
+  showLoader();
+  setTimeout(() => {
+    renderRoute();
+    window.scrollTo(0,0);
+    hideLoader();
+  }, 300);
+}
+window.addEventListener("hashchange", navigate);
+
+/* ---------------- Reveal on scroll ---------------- */
+let revealObserver, revealSafety;
+function observeReveals(){
+  document.body.classList.add("js-reveal");
+  if(revealObserver) revealObserver.disconnect();
+  clearTimeout(revealSafety);
+  /* Elemen yang sudah dekat viewport langsung tampil (anti konten kosong) */
+  $a(".reveal:not(.in)").forEach(el => {
+    const r = el.getBoundingClientRect();
+    if(r.top < window.innerHeight + 240) el.classList.add("in");
+  });
+  if(!("IntersectionObserver" in window)){ $a(".reveal:not(.in)").forEach(el => el.classList.add("in")); return; }
+  revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add("in"); revealObserver.unobserve(en.target); } });
+  }, { threshold: 0.08, rootMargin: "0px 0px 80px 0px" });
+  $a(".reveal:not(.in)").forEach(el => revealObserver.observe(el));
+  /* Pengaman: semua elemen pasti terlihat walau observer tidak berjalan */
+  revealSafety = setTimeout(() => $a(".reveal:not(.in)").forEach(el => el.classList.add("in")), 900);
+}
+
+/* ---------------- Elemen global ---------------- */
+const navToggle = $("#navToggle");
+const siteNav = $("#siteNav");
+navToggle.addEventListener("click", () => {
+  const open = siteNav.classList.toggle("open");
+  navToggle.setAttribute("aria-expanded", open);
+});
+$a("#siteNav a").forEach(a => a.addEventListener("click", () => siteNav.classList.remove("open")));
+
+$("#navWhatsapp").href = "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent("Halo, saya ingin bertanya tentang produk di " + CONFIG.storeName + ".");
+
+const toTop = $("#toTop");
+window.addEventListener("scroll", () => toTop.classList.toggle("show", window.scrollY > 420), { passive: true });
+toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+$("#footerYear").textContent = new Date().getFullYear();
+
+/* ---------------- Konfirmasi usia 18+ (sekali per perangkat) ---------------- */
+const ageGate = $("#ageGate");
+const ageStore = {
+  get(){ try { return localStorage.getItem("ips_age_ok"); } catch(e){ return sessionStorage.getItem("ips_age_ok"); } },
+  set(v){ try { localStorage.setItem("ips_age_ok", v); } catch(e){ sessionStorage.setItem("ips_age_ok", v); } }
+};
+function enterSite(){
+  ageStore.set("1");
+  ageGate.classList.add("hidden");
+  renderRoute();
+  hideLoader();
+  window.scrollTo(0,0);
+}
+$("#ageAccept").addEventListener("click", enterSite);
+$("#ageDecline").addEventListener("click", () => { $("#ageDeclineNote").hidden = false; });
+
+/* ---------------- Init ---------------- */
+document.addEventListener("DOMContentLoaded", () => {
+  if(!location.hash) location.hash = "/home";
+  showLoader();
+  setTimeout(() => {
+    renderRoute();
+    if(ageStore.get() === "1"){
+      ageGate.classList.add("hidden");
+      hideLoader();
+    } else {
+      hideLoader(); /* konten tetap ditutup modal usia sampai dikonfirmasi */
+    }
+  }, 320);
+});
+
+/* ---------------- Render: Halaman detail member ---------------- */
+function renderMember(id){
+  const view = $("#view-member");
+  const m = getMember(id);
+  if(!m){
+    view.innerHTML = `<div class="container section empty-state">
+      <h2 style="font-family:var(--serif);margin-bottom:14px">Member tidak ditemukan</h2>
+      <p style="margin-bottom:20px">Idol yang kamu buka tidak tersedia dalam katalog.</p>
+      <a class="btn btn-primary" href="#/home">Kembali ke Katalog</a>
+    </div>`;
+    return;
+  }
+  const pack = memberPack(m.id);
+  const careerHTML = m.career.map(c =>
+    `<div class="tl-item"><b>${esc(c.year)}</b><span>${esc(c.text)}</span></div>`).join("");
+
+  view.innerHTML = `
+  <div class="container">
+    <div class="member-hero">
+      <div class="member-photo reveal">
+        ${photoHTML(m, {cls:""})}
+        <span class="member-id-tag">${esc(m.stage)} · TXT</span>
+      </div>
+      <div class="member-info">
+        <div class="overline">Detail Idol</div>
+        <h1>${esc(m.fullName)}</h1>
+        <div class="member-stage">Stage Name · ${esc(m.stage)}</div>
+        <div class="position-chips">
+          ${m.position.map(p => `<span class="chip">${esc(p)}</span>`).join("")}
+        </div>
+        <div class="bio-grid">
+          <div class="bio-item"><label>Tanggal Lahir</label><span>${esc(m.birthDate)}</span></div>
+          <div class="bio-item"><label>Tempat Lahir</label><span>${esc(m.birthPlace)}</span></div>
+          <div class="bio-item"><label>Grup</label><span>TOMORROW X TOGETHER (TXT)</span></div>
+          <div class="bio-item"><label>Paket Tersedia</label><span>${pack ? `${pack.count} foto · ${rupiah(packPrice(pack))}` : "Belum ada paket"}</span></div>
+        </div>
+        <div class="member-actions">
+          <a class="btn btn-ghost" href="#/home">‹ Kembali ke Katalog</a>
+          ${pack ? `<button class="btn btn-primary" data-buy-pack="${m.id}">Beli Koleksi Ini</button>` : ""}
+          <a class="btn btn-wa" href="#/preorder?id=${m.id}">Custom Pre-Order Idol Ini</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-block reveal">
+      <h3>Biodata Singkat</h3>
+      <p>${esc(m.bio)}</p>
+    </div>
+    <div class="detail-block reveal">
+      <h3>Kepribadian & Karakter</h3>
+      <p>${esc(m.personality)}</p>
+    </div>
+    <div class="detail-block reveal">
+      <h3>Perjalanan Karier Bersama TXT</h3>
+      <p>TXT (TOMORROW X TOGETHER) debut pada 4 Maret 2019 di bawah Big Hit Entertainment dengan mini album The Dream Chapter: STAR; nama fandom mereka adalah MOA (Moments of Alwaysness). Bersama grup, ${esc(m.stage)} melewati rangkaian album The Dream Chapter, The Chaos Chapter, dan The Name Chapter, tampil di Lollapalooza Chicago pada 2022 dan menjadi headliner pada 2023, serta meraih posisi No.1 Billboard 200 melalui The Name Chapter: TEMPTATION.</p>
+      <div class="career-timeline">${careerHTML}</div>
+    </div>
+  </div>`;
+
+  const buyBtn = view.querySelector("[data-buy-pack]");
+  if(buyBtn){
+    buyBtn.addEventListener("click", () => {
+      const p = memberPack(buyBtn.dataset.buyPack);
+      waPack(p);
+      toast("Membuka WhatsApp untuk paket " + m.stage + " ...", "ok");
+    });
+  }
+}
+
+/* ---------------- Render: Custom Pre-Order ---------------- */
+const po = { name: "", memberId: "", customName: "", qty: 1, note: "" };
+
+function poSubtotal(){ return po.qty * CONFIG.pricePerPhoto; }
+function poTotal(){ return poSubtotal() + CONFIG.effortFee; }
+
+function renderPreorder(preselectId){
+  const view = $("#view-preorder");
+  if(preselectId && getMember(preselectId)) po.memberId = preselectId;
+
+  view.innerHTML = `
+  <section class="container section">
+    <div class="section-head">
+      <div>
+        <div class="overline">Custom Pre-Order</div>
+        <h2>Pesan Foto Sesuai Jumlah Keinginanmu</h2>
+      </div>
+      <p>Isi formulir di bawah. Harga dihitung otomatis: ${rupiah(CONFIG.pricePerPhoto)} per foto + biaya effort ${rupiah(CONFIG.effortFee)} per pesanan (minimal ${CONFIG.minOrder} foto, maksimal ${CONFIG.maxOrder} foto).</p>
+    </div>
+
+    <div class="preorder-wrap">
+      <form class="form-card reveal" id="poForm" novalidate>
+        <h2>Formulir Pre-Order</h2>
+        <p class="sub">Data yang kamu isi akan otomatis dimasukkan ke pesan WhatsApp pemilik toko.</p>
+        <div class="form-alert" id="poAlert"></div>
+
+        <div class="field" id="fieldName">
+          <label>Nama Pembeli <small>* wajib diisi</small></label>
+          <input type="text" id="poName" placeholder="Contoh: Maria Ulfa" value="${esc(po.name)}" autocomplete="name">
+          <div class="field-error">Nama pembeli belum diisi.</div>
+        </div>
+
+        <div class="field" id="fieldMember">
+          <label>Pilihan Idol <small>* wajib dipilih</small></label>
+          <select id="poMember">
+            <option value="">— Pilih member TXT atau ketik nama sendiri —</option>
+            ${MEMBERS.map(m => `<option value="${m.id}" ${po.memberId===m.id?"selected":""}>${m.stage} — ${esc(m.fullName)}</option>`).join("")}
+            <option value="__custom" ${po.memberId==="__custom"?"selected":""}>Lainnya: nama idol di luar daftar (ketik sendiri)</option>
+          </select>
+          <div class="field-error">Silakan pilih salah satu idol, atau pilih "Lainnya" dan tulis namanya.</div>
+        </div>
+
+        <div class="field" id="fieldCustomName" hidden>
+          <label>Nama Idol Lainnya <small>* wajib diisi</small></label>
+          <input type="text" id="poCustomName" placeholder="Contoh: NCT DREAM — Mark / SEVENTEEN — Jeonghan" value="${esc(po.customName)}">
+          <div class="field-error">Nama idol custom wajib diisi.</div>
+        </div>
+
+        <div class="field" id="fieldQty">
+          <label>Jumlah Foto <small>* ${CONFIG.minOrder}–${CONFIG.maxOrder} foto</small></label>
+          <div class="qty-row">
+            <div class="qty-stepper">
+              <button type="button" id="qtyMinus" aria-label="Kurangi jumlah">−</button>
+              <input type="number" id="poQty" min="${CONFIG.minOrder}" max="${CONFIG.maxOrder}" step="1" value="${po.qty}">
+              <button type="button" id="qtyPlus" aria-label="Tambah jumlah">+</button>
+            </div>
+          </div>
+          <div class="qty-hint" id="qtyHint">Minimal ${CONFIG.minOrder} foto · maksimal ${CONFIG.maxOrder} foto. Rincian harga muncul di panel kanan.</div>
+          <div class="field-error" id="qtyError"></div>
+        </div>
+
+        <div class="field">
+          <label>Catatan / Permintaan Khusus <small>(opsional)</small></label>
+          <textarea id="poNote" placeholder="Contoh: favorit konsep retro, preferensi foto close-up, dsb.">${esc(po.note)}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">SUBMIT PRE-ORDER via WhatsApp</button>
+      </form>
+
+      <aside class="summary-card reveal">
+        <h2>Rincian Harga</h2>
+        <p class="sub" style="color:var(--muted);font-size:.84rem;margin-bottom:14px">Diperbarui otomatis saat jumlah foto diubah.</p>
+        <div class="summary-row"><span>Idol Pilihan</span><b id="sumIdol">—</b></div>
+        <div class="summary-row"><span>Harga foto</span><b id="sumQty">1 foto × ${rupiah(CONFIG.pricePerPhoto)}</b></div>
+        <div class="summary-row"><span>Subtotal foto</span><b id="sumSubtotal">${rupiah(poSubtotal())}</b></div>
+        <div class="summary-row"><span>Biaya effort</span><b id="sumEffort">${rupiah(CONFIG.effortFee)}</b></div>
+        <div class="summary-total"><span>TOTAL</span><b id="sumTotal">${rupiah(poTotal())}</b></div>
+        <div class="summary-note">
+          Contoh perhitungan: 1 foto = ${rupiah(CONFIG.pricePerPhoto + CONFIG.effortFee)} · 5 foto = ${rupiah(5*CONFIG.pricePerPhoto + CONFIG.effortFee)} · 10 foto = ${rupiah(10*CONFIG.pricePerPhoto + CONFIG.effortFee)} · 50 foto = ${rupiah(50*CONFIG.pricePerPhoto + CONFIG.effortFee)} · 100 foto = ${rupiah(100*CONFIG.pricePerPhoto + CONFIG.effortFee)}.<br><br>
+          Pembayaran dan konfirmasi dilakukan melalui WhatsApp — tidak ada pembayaran otomatis di website ini.
+        </div>
+      </aside>
+    </div>
+  </section>`;
+
+  /* --- Elemen form --- */
+  const nameEl = $("#poName"), memberEl = $("#poMember"), qtyEl = $("#poQty"), noteEl = $("#poNote");
+  const customEl = $("#poCustomName"), fieldCustom = $("#fieldCustomName");
+  const fieldName = $("#fieldName"), fieldMember = $("#fieldMember"), fieldQty = $("#fieldQty");
+  const alertEl = $("#poAlert"), qtyHint = $("#qtyHint"), qtyError = $("#qtyError");
+
+  function currentIdolLabel(){
+    if(po.memberId === "__custom") return po.customName.trim() || "—";
+    const m = getMember(po.memberId);
+    return m ? m.stage : "—";
+  }
+
+  function refreshSummary(){
+    const q = po.qty;
+    $("#sumIdol").textContent = currentIdolLabel();
+    $("#sumQty").textContent = `${q} foto × ${rupiah(CONFIG.pricePerPhoto)}`;
+    $("#sumSubtotal").textContent = rupiah(poSubtotal());
+    $("#sumEffort").textContent = rupiah(CONFIG.effortFee);
+    $("#sumTotal").textContent = rupiah(poTotal());
+  }
+
+  function clearFieldErrors(){
+    [fieldName, fieldMember, fieldQty, fieldCustom].forEach(f => f.classList.remove("invalid"));
+    alertEl.classList.remove("show");
+    alertEl.textContent = "";
+    qtyError.textContent = "";
+    qtyHint.classList.remove("warn");
+  }
+
+  function parseQty(raw){
+    if(raw === "" || raw === null) return { ok:false, reason:"empty" };
+    const n = Number(raw);
+    if(!Number.isFinite(n)) return { ok:false, reason:"invalid" };
+    if(!Number.isInteger(n)) return { ok:false, reason:"decimal" };
+    if(n < CONFIG.minOrder) return { ok:false, reason:"min" };
+    if(n > CONFIG.maxOrder) return { ok:false, reason:"max" };
+    return { ok:true, value:n };
+  }
+
+  function handleQtyInput(showWarn){
+    const raw = qtyEl.value.trim();
+    const res = parseQty(raw);
+    if(res.ok){
+      po.qty = res.value;
+      qtyError.textContent = "";
+      qtyHint.classList.remove("warn");
+      fieldQty.classList.remove("invalid");
+      refreshSummary();
+      return true;
+    }
+    let msg = "";
+    if(res.reason === "empty") msg = "Jumlah foto belum diisi.";
+    else if(res.reason === "invalid") msg = "Jumlah foto harus berupa angka.";
+    else if(res.reason === "decimal") msg = "Jumlah foto harus bilangan bulat (tanpa desimal).";
+    else if(res.reason === "min") msg = `Jumlah foto minimal ${CONFIG.minOrder} foto.`;
+    else if(res.reason === "max") msg = `Jumlah melebihi batas maksimal ${CONFIG.maxOrder} foto. Pesanan tidak boleh lebih dari ${CONFIG.maxOrder} foto.`;
+    qtyError.textContent = msg;
+    qtyHint.textContent = msg;
+    qtyHint.classList.add("warn");
+    if(showWarn){ fieldQty.classList.add("invalid"); }
+    return false;
+  }
+
+  fieldCustom.hidden = po.memberId !== "__custom";
+  nameEl.addEventListener("input", () => { po.name = nameEl.value; fieldName.classList.remove("invalid"); });
+  memberEl.addEventListener("change", () => {
+    po.memberId = memberEl.value;
+    fieldMember.classList.remove("invalid");
+    fieldCustom.hidden = po.memberId !== "__custom";
+    refreshSummary();
+  });
+  customEl.addEventListener("input", () => {
+    po.customName = customEl.value;
+    fieldCustom.classList.remove("invalid");
+    refreshSummary();
+  });
+  noteEl.addEventListener("input", () => { po.note = noteEl.value; });
+  qtyEl.addEventListener("input", () => handleQtyInput(false));
+  qtyEl.addEventListener("blur", () => {
+    const res = parseQty(qtyEl.value.trim());
+    if(!res.ok && res.reason === "max"){
+      qtyEl.value = CONFIG.maxOrder; po.qty = CONFIG.maxOrder; refreshSummary();
+      qtyHint.textContent = `Jumlah melebihi batas maksimal ${CONFIG.maxOrder} foto. Nilai disesuaikan ke ${CONFIG.maxOrder} foto.`;
+      qtyHint.classList.add("warn");
+      toast(`Maksimal ${CONFIG.maxOrder} foto — jumlahmu disesuaikan ke ${CONFIG.maxOrder} foto.`, "error");
+    }
+    else if(!res.ok && (res.reason === "min" || res.reason === "decimal" || res.reason === "invalid" || res.reason === "empty")){
+      qtyEl.value = CONFIG.minOrder; po.qty = CONFIG.minOrder; refreshSummary();
+      qtyHint.textContent = `Jumlah foto harus bilangan bulat antara ${CONFIG.minOrder}–${CONFIG.maxOrder}; diset ke ${CONFIG.minOrder} foto.`;
+      qtyHint.classList.add("warn");
+    }
+  });
+  $("#qtyMinus").addEventListener("click", () => {
+    po.qty = Math.max(CONFIG.minOrder, (po.qty || CONFIG.minOrder) - 1);
+    qtyEl.value = po.qty; fieldQty.classList.remove("invalid"); qtyError.textContent=""; refreshSummary();
+  });
+  $("#qtyPlus").addEventListener("click", () => {
+    po.qty = Math.min(CONFIG.maxOrder, (po.qty || CONFIG.minOrder) + 1);
+    qtyEl.value = po.qty; fieldQty.classList.remove("invalid"); qtyError.textContent=""; refreshSummary();
+  });
+
+  $("#poForm").addEventListener("submit", e => {
+    e.preventDefault();
+    clearFieldErrors();
+    let valid = true;
+    let firstMsg = "";
+
+    po.name = nameEl.value.trim();
+    po.memberId = memberEl.value;
+    po.customName = customEl.value.trim();
+    po.note = noteEl.value.trim();
+
+    let idolLabel = "";
+    if(!po.name){ fieldName.classList.add("invalid"); valid = false; firstMsg = firstMsg || "Nama pembeli wajib diisi."; }
+    if(po.memberId === "__custom"){
+      if(!po.customName){ fieldCustom.classList.add("invalid"); valid = false; firstMsg = firstMsg || "Nama idol custom wajib diisi."; }
+      else idolLabel = po.customName.toUpperCase();
+    } else if(po.memberId){
+      idolLabel = getMember(po.memberId).stage;
+    } else {
+      fieldMember.classList.add("invalid");
+      valid = false;
+      firstMsg = firstMsg || "Silakan pilih idol yang ingin dipesan, atau pilih \"Lainnya\" dan tulis namanya.";
+    }
+    const qtyOk = handleQtyInput(true);
+    if(!qtyOk){ valid = false; firstMsg = firstMsg || qtyError.textContent; }
+
+    if(!valid){
+      alertEl.textContent = "Formulir belum lengkap atau tidak valid. " + firstMsg;
+      alertEl.classList.add("show");
+      toast("Formulir belum lengkap. Periksa kembali data yang bertanda merah.", "error");
+      return;
+    }
+
+    const noteText = po.note ? po.note : "(Tidak ada catatan tambahan)";
+    const msg = [
+      `Halo, aku ingin melakukan CUSTOM PRE-ORDER di ${CONFIG.storeName}.`,
+      `Nama Pembeli: ${po.name}`,
+      `Idol Pilihan: ${idolLabel}`,
+      `Jumlah Foto: ${po.qty}`,
+      `Harga Foto: ${rupiah(poSubtotal())}`,
+      `Biaya Effort: ${rupiah(CONFIG.effortFee)}`,
+      `TOTAL PEMBAYARAN: ${rupiah(poTotal())}`,
+      `Catatan Tambahan:`,
+      noteText,
+      `Mohon informasi mengenai proses pre-order. Terima kasih!`
+    ].join("\n");
+
+    openWA(msg);
+    toast("Membuka WhatsApp untuk pre-order " + idolLabel + " (" + po.qty + " foto) ...", "ok");
+  });
+
+  refreshSummary();
+}
+</script>
+</body>
+</html>
