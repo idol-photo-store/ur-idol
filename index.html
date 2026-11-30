@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IDOL PHOTO STORE — Koleksi Foto Digital TXT</title>
-<meta name="description" content="IDOL PHOTO STORE: toko foto digital member TXT. Pemesanan paket dan custom pre-order melalui WhatsApp.">
+<title>IDOL PHOTO STORE — Koleksi Foto Digital Idol</title>
+<meta name="description" content="IDOL PHOTO STORE: toko foto digital. Paket TXT siap dipesan, ENHYPEN & CORTIS bisa pre-order via WhatsApp.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e0c16'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23c4b5fd' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23c4b5fd'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,17 +77,41 @@ button{font-family:inherit;cursor:pointer}
 .view.active{display:block;animation:viewIn .42s ease}
 @keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-/* Hero */
-.hero{padding:64px 0 40px;text-align:center}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);border:1px solid var(--stroke-strong);border-radius:999px;padding:7px 18px;margin-bottom:22px;background:var(--panel)}
-.hero h1{font-family:var(--serif);font-size:clamp(2.1rem,5.4vw,3.7rem);font-weight:700;line-height:1.15}
-.hero h1 em{font-style:italic;color:var(--accent)}
-.hero-tag{font-size:1.02rem;color:var(--muted);margin:16px auto 0;max-width:560px}
-.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.hero-stats{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+/* Landing head */
+.landing{padding:46px 0 20px;text-align:center}
+.landing .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);border:1px solid var(--stroke-strong);border-radius:999px;padding:7px 18px;margin-bottom:20px;background:var(--panel)}
+.landing h1{font-family:var(--serif);font-size:clamp(2.1rem,5.4vw,3.5rem);font-weight:700;line-height:1.15}
+.landing h1 em{font-style:italic;color:var(--accent)}
+.hero-tag{font-size:1.0rem;color:var(--muted);margin:14px auto 0;max-width:560px}
+
+/* Landing stage: foto tengah tanpa kotak + cahaya + orbit gelembung */
+.stage{position:relative;width:min(600px,92vw);aspect-ratio:1/1;margin:30px auto 6px;--r:min(240px,35vw)}
+.stage-glow{position:absolute;top:50%;left:50%;width:76%;height:76%;transform:translate(-50%,-50%);background:radial-gradient(circle at 50% 44%,rgba(167,139,250,.46),rgba(124,92,214,.22) 46%,transparent 72%);filter:blur(34px);z-index:0;animation:glowPulse 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes glowPulse{0%,100%{opacity:.72;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+.stage-photo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(246px,42vw);aspect-ratio:3/4;z-index:1}
+.stage-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:26px;opacity:0;transition:opacity .8s ease;filter:saturate(1.05)}
+.stage-photo img.active{opacity:1}
+.stage-caption{position:absolute;left:50%;bottom:-32px;transform:translateX(-50%);z-index:2;font-family:var(--serif);font-size:.92rem;color:var(--accent);letter-spacing:.16em;white-space:nowrap}
+.orbit-ring{position:absolute;inset:0;z-index:2;animation:orbitSpin 58s linear infinite;pointer-events:none}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+.orbit-slot{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) translate(var(--x,0px),var(--y,0px))}
+.orbit-pos{position:absolute;left:0;top:0;width:108px;height:108px;transform:translate(-50%,-50%)}
+.orbit-bubble{width:108px;height:108px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid var(--stroke-strong);background:rgba(20,17,31,.68);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--text);animation:orbitSpinRev 58s linear infinite;box-shadow:0 12px 30px rgba(0,0,0,.38);cursor:pointer;pointer-events:auto;transition:border-color .25s ease,box-shadow .25s ease}
+@keyframes orbitSpinRev{to{transform:rotate(-360deg)}}
+.orbit-bubble:hover{border-color:var(--accent);box-shadow:0 0 26px rgba(167,139,250,.36)}
+.orbit-bubble:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.stage:hover .orbit-ring,.stage:focus-within .orbit-ring{animation-play-state:paused}
+.stage:hover .orbit-bubble,.stage:focus-within .orbit-bubble{animation-play-state:paused}
+.b-name{font-family:var(--serif);font-weight:700;font-size:1.04rem;letter-spacing:.05em}
+.b-sub{font-size:.6rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.bubble-ready{background:linear-gradient(150deg,rgba(167,139,250,.36),rgba(124,92,214,.24));border-color:var(--accent)}
+.bubble-soon{opacity:.82}
+.bubble-soon .b-name{font-size:.78rem;line-height:1.25;text-align:center;padding:0 10px}
+.stage-hint{margin-top:38px;color:var(--muted-2);font-size:.82rem}
+.hero-stats{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;margin-top:26px}
 .hero-stat{text-align:center}
-.hero-stat b{display:block;font-family:var(--serif);font-size:1.7rem;color:var(--accent)}
-.hero-stat span{font-size:.78rem;color:var(--muted-2);letter-spacing:.06em;text-transform:uppercase}
+.hero-stat b{display:block;font-family:var(--serif);font-size:1.6rem;color:var(--accent)}
+.hero-stat span{font-size:.76rem;color:var(--muted-2);letter-spacing:.06em;text-transform:uppercase}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 22px;border-radius:12px;font-size:.88rem;font-weight:600;letter-spacing:.02em;border:1px solid transparent;transition:transform .22s ease,box-shadow .22s ease,background .22s ease,color .22s ease}
@@ -216,9 +240,15 @@ body.js-reveal .reveal.in{opacity:1;transform:none}
   .site-nav a{padding:13px 16px}
   .brand-tag{display:none}
   .catalog-grid{grid-template-columns:1fr}
-  .hero{padding:42px 0 26px}
   .footer-grid{grid-template-columns:1fr}
   .preorder-teaser{padding:24px}
+  .stage{--r:min(158px,39vw)}
+  .orbit-pos{width:86px;height:86px}
+  .orbit-bubble{width:86px;height:86px;gap:2px}
+  .b-name{font-size:.84rem}
+  .b-sub{font-size:.55rem}
+  .bubble-soon .b-name{font-size:.68rem}
+  .stage-photo{width:min(188px,46vw)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
@@ -238,7 +268,7 @@ body.js-reveal .reveal.in{opacity:1;transform:none}
   <div class="loader-text">IDOL PHOTO STORE</div>
 </div>
 
-  <!-- Konfirmasi usia 18+ (sekali per perangkat) -->
+<!-- Konfirmasi usia 18+ (sekali per perangkat) -->
 <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
   <div class="age-card">
     <div class="age-mark">18+</div>
@@ -269,7 +299,8 @@ body.js-reveal .reveal.in{opacity:1;transform:none}
     </a>
     <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="site-nav" id="siteNav">
-      <a href="#/home" data-nav="home">Katalog Foto</a>
+      <a href="#/home" data-nav="home">Beranda</a>
+      <a href="#/catalog" data-nav="catalog">Koleksi TXT</a>
       <a href="#/preorder" data-nav="preorder">Custom Pre-Order</a>
       <a href="#" class="nav-cta" id="navWhatsapp">Chat WhatsApp</a>
     </nav>
@@ -277,7 +308,8 @@ body.js-reveal .reveal.in{opacity:1;transform:none}
 </header>
 
 <main>
-  <section id="view-home" class="view" aria-label="Katalog utama"></section>
+  <section id="view-home" class="view" aria-label="Beranda"></section>
+  <section id="view-catalog" class="view" aria-label="Koleksi paket TXT"></section>
   <section id="view-preorder" class="view" aria-label="Custom pre-order"></section>
 </main>
 
@@ -294,12 +326,13 @@ body.js-reveal .reveal.in{opacity:1;transform:none}
           </span>
           <span><span class="brand-name">IDOL PHOTO STORE</span></span>
         </a>
-        <p>Your Favorite Idol, Your Favorite Collection. Toko foto digital member TXT — pembayaran dan konfirmasi dilakukan langsung melalui WhatsApp pemilik toko.</p>
+        <p>Your Favorite Idol, Your Favorite Collection. Paket foto TXT siap dipesan; ENHYPEN dan CORTIS terbuka untuk custom pre-order. Pembayaran dan konfirmasi dilakukan langsung melalui WhatsApp pemilik toko.</p>
       </div>
       <div class="footer-col">
-        <h4>Katalog</h4>
+        <h4>Navigasi</h4>
         <ul>
-          <li><a href="#/home">Semua Paket Foto</a></li>
+          <li><a href="#/home">Beranda</a></li>
+          <li><a href="#/catalog">Koleksi TXT</a></li>
           <li><a href="#/preorder">Custom Pre-Order</a></li>
         </ul>
       </div>
@@ -315,8 +348,8 @@ body.js-reveal .reveal.in{opacity:1;transform:none}
       <div class="footer-col">
         <h4>Pemesanan</h4>
         <ul>
-          <li>Pilih paket atau isi form pre-order</li>
-          <li>Klik checkout</li>
+          <li>Pilih gelembung grup atau paket</li>
+          <li>Klik checkout / submit pre-order</li>
           <li>Pesan otomatis terbuka di WhatsApp</li>
           <li>Konfirmasi & pembayaran via WhatsApp</li>
         </ul>
@@ -324,7 +357,7 @@ body.js-reveal .reveal.in{opacity:1;transform:none}
     </div>
     <div class="footer-bottom">
       <span>© <span id="footerYear">2026</span> IDOL PHOTO STORE. Seluruh foto digital adalah karya toko.</span>
-      <span>TOMORROW X TOGETHER · Yeonjun · Soobin · Beomgyu · Taehyun · Hueningkai</span>
+      <span>TOMORROW X TOGETHER · ENHYPEN · CORTIS</span>
     </div>
   </div>
 </footer>
@@ -362,23 +395,22 @@ const CONFIG = {
   photoExt: "jpg"
 };
 
-/* Member: cukup id (untuk nama file foto), nama tampil, dan warna aksen placeholder */
+/* Member TXT: id (untuk nama file foto), nama tampil, dan warna aksen placeholder */
 const MEMBERS = [
-  { id: "yeonjun",   stage: "YEONJUN",   accent: "#a78bfa" },
-  { id: "soobin",    stage: "SOOBIN",    accent: "#c4b5fd" },
+  { id: "yeonjun",    stage: "YEONJUN",    accent: "#a78bfa" },
+  { id: "soobin",     stage: "SOOBIN",     accent: "#c4b5fd" },
   { id: "hueningkai", stage: "HUENINGKAI", accent: "#c8b6ff" },
-  { id: "taehyun",   stage: "TAEHYUN",   accent: "#9678e8" },
-  { id: "beomgyu",   stage: "BEOMGYU",   accent: "#b39dff" }
-  { id: "coming soon..",   stage: "coming soon..",   accent: "#b39dff" }
+  { id: "taehyun",    stage: "TAEHYUN",    accent: "#9678e8" },
+  { id: "beomgyu",    stage: "BEOMGYU",    accent: "#b39dff" }
 ];
 
+/* Paket TXT yang sudah dijual. ENHYPEN & CORTIS belum ada paket — lewat pre-order. */
 const PACKS = [
-  { code: "133", memberId: "yeonjun",    title: "Mendukung pembelian berkala",    count: 5, price: null },
-  { code: "248", memberId: "soobin",     title: "Mendukung pembelian berkala",      count: 5, price: null },
-  { code: "361", memberId: "hueningkai", title: "Pembelian 1x",  count: 5, price: null },
-  { code: "474", memberId: "taehyun",    title: "Pembelian 1x",    count: 5, price: null },
-  { code: "587", memberId: "beomgyu",    title: "Pembelian 1x",     count: 5, price: null }
-  { code: "000", memberId: "coming soon..",    title: "Tungguin aja yaa :)",      }
+  { code: "133", memberId: "yeonjun",    title: "Mendukung pembelian berkala", count: 5, price: null },
+  { code: "248", memberId: "soobin",     title: "Mendukung pembelian berkala", count: 5, price: null },
+  { code: "361", memberId: "hueningkai", title: "Pembelian 1x",                count: 5, price: null },
+  { code: "474", memberId: "taehyun",    title: "Pembelian 1x",                count: 5, price: null },
+  { code: "587", memberId: "beomgyu",    title: "Pembelian 1x",                count: 5, price: null }
 ];
 
 /* ---------------- Utilitas ---------------- */
@@ -387,7 +419,6 @@ const $a = (s, el=document) => Array.from(el.querySelectorAll(s));
 const rupiah = n => "Rp" + new Intl.NumberFormat("id-ID").format(Math.round(n));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const getMember = id => MEMBERS.find(m => m.id === id);
-const memberPack = id => PACKS.find(p => p.memberId === id);
 const packPrice = p => (typeof p.price === "number" ? p.price : CONFIG.packPrice);
 
 /* Placeholder foto bawaan (tanpa teks) — dipakai bila file foto belum ada */
@@ -396,20 +427,14 @@ function placeholderSVG(member){
   const svg =
 `<svg xmlns='http://www.w3.org/2000/svg' width='640' height='854' viewBox='0 0 640 854'>
   <defs>
-    <linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
-      <stop offset='0' stop-color='${c1}' stop-opacity='.30'/>
-      <stop offset='1' stop-color='#171226' stop-opacity='.95'/>
-    </linearGradient>
     <radialGradient id='r' cx='50%' cy='36%' r='58%'>
-      <stop offset='0' stop-color='${c1}' stop-opacity='.55'/>
+      <stop offset='0' stop-color='${c1}' stop-opacity='.40'/>
       <stop offset='1' stop-color='${c1}' stop-opacity='0'/>
     </radialGradient>
   </defs>
-  <rect width='640' height='854' fill='#14111f'/>
-  <rect width='640' height='854' fill='url(#g)'/>
-  <ellipse cx='320' cy='330' rx='270' ry='310' fill='url(#r)'/>
-  <circle cx='320' cy='302' r='82' fill='${c1}' fill-opacity='.30'/>
-  <path d='M168 662c24-124 90-186 152-186s128 62 152 186z' fill='${c1}' fill-opacity='.16' stroke='${c1}' stroke-opacity='.5' stroke-width='3'/>
+  <ellipse cx='320' cy='380' rx='255' ry='360' fill='url(#r)'/>
+  <circle cx='320' cy='302' r='82' fill='${c1}' fill-opacity='.26'/>
+  <path d='M168 662c24-124 90-186 152-186s128 62 152 186z' fill='${c1}' fill-opacity='.12' stroke='${c1}' stroke-opacity='.45' stroke-width='3'/>
 </svg>`;
   return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
@@ -433,7 +458,7 @@ function waPack(pack){
     `Halo, aku ingin membeli foto di ${CONFIG.storeName}.`,
     `Nama Idol: ${m.stage}`,
     `Kode Paket: ${pack.code}`,
-    `Jumlah Foto: ${pack.count}`,
+    `Jumlah Foto: ${pack.count || CONFIG.photosPerPack}`,
     `Harga: ${rupiah(packPrice(pack))}`
   ].join("\n"));
 }
@@ -454,9 +479,78 @@ let loaderTimer;
 function showLoader(){ clearTimeout(loaderTimer); loader.classList.add("show"); }
 function hideLoader(){ loaderTimer = setTimeout(() => loader.classList.remove("show"), 280); }
 
-/* ---------------- Katalog state ---------------- */
+/* ---------------- State katalog & pre-order ---------------- */
 let currentPage = 1;
 let searchQuery = "";
+const po = { name: "", memberId: "", customName: "", qty: 1, note: "" };
+let stageTimer;
+
+/* ---------------- Beranda: foto tengah tanpa kotak + cahaya + gelembung orbit ---------------- */
+function renderLanding(){
+  clearInterval(stageTimer);
+  $("#view-home").innerHTML = `
+  <section class="landing container">
+    <span class="hero-eyebrow">Koleksi Foto Digital Idol</span>
+    <h1>IDOL <em>Photo</em> Store</h1>
+    <p class="hero-tag">${esc(CONFIG.tagline)} Klik gelembung grup di bawah: TXT sudah siap paket, ENHYPEN &amp; CORTIS bisa pre-order.</p>
+
+    <div class="stage">
+      <div class="stage-glow" aria-hidden="true"></div>
+      <div class="stage-photo" id="stagePhoto">
+        ${MEMBERS.map((m,i) => `<img src="${CONFIG.photoDir}/${m.id}.${CONFIG.photoExt}" data-ph="${m.id}" class="${i===0?"active":""}" alt="${esc(m.stage)}" onerror="this.onerror=null;this.src=window.__PH__[this.dataset.ph]">`).join("")}
+        <span class="stage-caption" id="stageCaption">${MEMBERS[0].stage}</span>
+      </div>
+      <div class="orbit-ring" id="orbitRing" aria-label="Grup yang tersedia">
+        <div class="orbit-slot" style="--x:0;--y:calc(-1 * var(--r))">
+          <div class="orbit-pos"><button type="button" class="orbit-bubble bubble-ready" data-bubble="txt"><span class="b-name">TXT</span><span class="b-sub">paket ready</span></button></div>
+        </div>
+        <div class="orbit-slot" style="--x:var(--r);--y:0">
+          <div class="orbit-pos"><button type="button" class="orbit-bubble" data-bubble="enhypen"><span class="b-name">ENHYPEN</span><span class="b-sub">pre-order</span></button></div>
+        </div>
+        <div class="orbit-slot" style="--x:0;--y:var(--r)">
+          <div class="orbit-pos"><button type="button" class="orbit-bubble" data-bubble="cortis"><span class="b-name">CORTIS</span><span class="b-sub">pre-order</span></button></div>
+        </div>
+        <div class="orbit-slot" style="--x:calc(-1 * var(--r));--y:0">
+          <div class="orbit-pos"><button type="button" class="orbit-bubble bubble-soon" data-bubble="soon"><span class="b-name">Coming Soon</span><span class="b-sub">baru digarap</span></button></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="stage-hint">Klik gelembung untuk membuka koleksi paket atau formulir pre-order.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>5</b><span>Member TXT</span></div>
+      <div class="hero-stat"><b>5</b><span>Foto / Paket</span></div>
+      <div class="hero-stat"><b>${rupiah(CONFIG.pricePerPhoto)}</b><span>Per Foto</span></div>
+      <div class="hero-stat"><b>100</b><span>Foto Maks. Pre-Order</span></div>
+    </div>
+  </section>`;
+
+  startStageCarousel();
+  $a("#orbitRing .orbit-bubble").forEach(b => b.addEventListener("click", onBubbleClick));
+}
+
+function startStageCarousel(){
+  clearInterval(stageTimer);
+  const imgs = $a("#stagePhoto img");
+  const cap = $("#stageCaption");
+  if(!imgs.length) return;
+  let i = 0;
+  stageTimer = setInterval(() => {
+    i = (i + 1) % imgs.length;
+    imgs.forEach((im, k) => im.classList.toggle("active", k === i));
+    if(cap) cap.textContent = MEMBERS[i].stage;
+  }, 3600);
+}
+
+function onBubbleClick(e){
+  const kind = e.currentTarget.dataset.bubble;
+  if(kind === "txt"){ location.hash = "/catalog"; return; }
+  if(kind === "enhypen"){ po.memberId = "__custom"; po.customName = "ENHYPEN"; location.hash = "/preorder?id=enhypen"; return; }
+  if(kind === "cortis"){ po.memberId = "__custom"; po.customName = "CORTIS"; location.hash = "/preorder?id=cortis"; return; }
+  toast("Lagi digarap sama aven, sabar yaa :)", "info");
+}
+
+/* ---------------- Katalog paket TXT ---------------- */
 function filteredPacks(){
   const q = searchQuery.trim().toLowerCase();
   if(!q) return PACKS.slice();
@@ -466,32 +560,16 @@ function filteredPacks(){
   });
 }
 
-/* ---------------- Render: beranda / katalog ---------------- */
-function renderHome(){
-  $("#view-home").innerHTML = `
-  <section class="hero container">
-    <span class="hero-eyebrow">Koleksi Foto Digital · TOMORROW X TOGETHER</span>
-    <h1>IDOL <em>Photo</em> Store</h1>
-    <p class="hero-tag">${esc(CONFIG.tagline)} Foto digital eksklusif member TXT, dipesan langsung melalui WhatsApp.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#catalog">Jelajahi Koleksi</a>
-      <a class="btn btn-ghost" href="#/preorder">Custom Pre-Order</a>
-    </div>
-    <div class="hero-stats">
-      <div class="hero-stat"><b>5</b><span>Member TXT</span></div>
-      <div class="hero-stat"><b>5</b><span>Foto / Paket</span></div>
-      <div class="hero-stat"><b>${rupiah(CONFIG.pricePerPhoto)}</b><span>Per Foto</span></div>
-      <div class="hero-stat"><b>100</b><span>Foto Maks. Pre-Order</span></div>
-    </div>
-  </section>
-
-  <section class="section container" id="catalog">
+function renderCatalogView(){
+  clearInterval(stageTimer);
+  $("#view-catalog").innerHTML = `
+  <section class="section container" id="catalog" style="padding-top:52px">
     <div class="section-head">
       <div>
-        <div class="overline">Catalog</div>
-        <h2>Paket Koleksi Foto Idol</h2>
+        <div class="overline">Koleksi TXT</div>
+        <h2>Paket Foto Member TOMORROW X TOGETHER</h2>
       </div>
-      <p>Setiap paket berisi 5 foto digital dengan harga ${rupiah(CONFIG.packPrice)}. Klik Checkout untuk memesan langsung lewat WhatsApp.</p>
+      <p>Setiap paket berisi ${CONFIG.photosPerPack} foto digital dengan harga ${rupiah(CONFIG.packPrice)}. Klik Checkout untuk memesan langsung lewat WhatsApp.</p>
     </div>
 
     <div class="search-bar">
@@ -509,10 +587,10 @@ function renderHome(){
       <div>
         <div class="overline">Custom Pre-Order</div>
         <h2>Pesan foto sesuai jumlah yang kamu inginkan</h2>
-        <p>Butuh foto dalam jumlah banyak? Isi formulir pre-order: harga dihitung otomatis ${rupiah(CONFIG.pricePerPhoto)} per foto ditambah biaya effort ${rupiah(CONFIG.effortFee)} per pesanan, minimal ${CONFIG.minOrder} dan maksimal ${CONFIG.maxOrder} foto. Nama idol bisa diketik sendiri.</p>
+        <p>Butuh foto dalam jumlah banyak, atau ingin pesan ENHYPEN / CORTIS? Isi formulir pre-order: harga dihitung otomatis ${rupiah(CONFIG.pricePerPhoto)} per foto ditambah biaya effort ${rupiah(CONFIG.effortFee)} per pesanan, minimal ${CONFIG.minOrder} dan maksimal ${CONFIG.maxOrder} foto. Nama idol bisa diketik sendiri.</p>
       </div>
       <ul class="teaser-points">
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Pilih member TXT, atau tulis nama idol lain sendiri</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Pilih member TXT, ENHYPEN, CORTIS, atau tulis nama idol lain sendiri</li>
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Rincian harga muncul langsung saat jumlah diubah</li>
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Pesan otomatis terkirim ke WhatsApp pemilik toko</li>
         <li><a class="btn btn-primary btn-sm" href="#/preorder" style="margin-top:8px">Isi Form Pre-Order</a></li>
@@ -610,9 +688,12 @@ function renderRoute(){
   if(r.name === "preorder"){
     $("#view-preorder").classList.add("active");
     renderPreorder(r.query.id || "");
+  } else if(r.name === "catalog"){
+    $("#view-catalog").classList.add("active");
+    renderCatalogView();
   } else {
     $("#view-home").classList.add("active");
-    renderHome();
+    renderLanding();
   }
   $a(".site-nav a[data-nav]").forEach(a => a.classList.toggle("active", a.dataset.nav === r.name));
   observeReveals();
@@ -642,11 +723,14 @@ function observeReveals(){
 }
 
 /* ---------------- Render: Custom Pre-Order ---------------- */
-const po = { name: "", memberId: "", customName: "", qty: 1, note: "" };
 function poSubtotal(){ return po.qty * CONFIG.pricePerPhoto; }
 function poTotal(){ return poSubtotal() + CONFIG.effortFee; }
 
-function renderPreorder(){
+function renderPreorder(preset){
+  clearInterval(stageTimer);
+  if(preset === "enhypen"){ po.memberId = "__custom"; po.customName = "ENHYPEN"; }
+  else if(preset === "cortis"){ po.memberId = "__custom"; po.customName = "CORTIS"; }
+
   const view = $("#view-preorder");
   view.innerHTML = `
   <section class="container section">
@@ -655,7 +739,7 @@ function renderPreorder(){
         <div class="overline">Custom Pre-Order</div>
         <h2>Pesan Foto Sesuai Jumlah Keinginanmu</h2>
       </div>
-      <p>Isi formulir di bawah. Harga dihitung otomatis: ${rupiah(CONFIG.pricePerPhoto)} per foto + biaya effort ${rupiah(CONFIG.effortFee)} per pesanan (minimal ${CONFIG.minOrder} foto, maksimal ${CONFIG.maxOrder} foto). Nama idol boleh diketik sendiri.</p>
+      <p>Isi formulir di bawah. Harga dihitung otomatis: ${rupiah(CONFIG.pricePerPhoto)} per foto + biaya effort ${rupiah(CONFIG.effortFee)} per pesanan (minimal ${CONFIG.minOrder} foto, maksimal ${CONFIG.maxOrder} foto). Nama idol boleh diketik sendiri — termasuk ENHYPEN dan CORTIS.</p>
     </div>
 
     <div class="preorder-wrap">
@@ -675,15 +759,15 @@ function renderPreorder(){
           <select id="poMember">
             <option value="">— Pilih member TXT atau ketik nama sendiri —</option>
             ${MEMBERS.map(m => `<option value="${m.id}" ${po.memberId===m.id?"selected":""}>${m.stage}</option>`).join("")}
-            <option value="__custom" ${po.memberId==="__custom"?"selected":""}>Lainnya: nama idol di luar daftar (ketik sendiri)</option>
+            <option value="__custom" ${po.memberId==="__custom"?"selected":""}>ENHYPEN / CORTIS / lainnya: ketik sendiri</option>
           </select>
-          <div class="field-error">Silakan pilih salah satu idol, atau pilih "Lainnya" dan tulis namanya.</div>
+          <div class="field-error">Silakan pilih salah satu idol, atau pilih "ENHYPEN / CORTIS / lainnya" dan tulis namanya.</div>
         </div>
 
         <div class="field" id="fieldCustomName" hidden>
-          <label>Nama Idol Lainnya <small>* wajib diisi</small></label>
-          <input type="text" id="poCustomName" placeholder="Contoh: NCT DREAM — Mark / SEVENTEEN — Jeonghan" value="${esc(po.customName)}">
-          <div class="field-error">Nama idol custom wajib diisi.</div>
+          <label>Nama Idol <small>* wajib diisi</small></label>
+          <input type="text" id="poCustomName" placeholder="Contoh: ENHYPEN — Sunghoon / CORTIS / NCT DREAM — Mark" value="${esc(po.customName)}">
+          <div class="field-error">Nama idol wajib diisi.</div>
         </div>
 
         <div class="field" id="fieldQty">
@@ -814,13 +898,13 @@ function renderPreorder(){
     let idolLabel = "";
     if(!po.name){ fieldName.classList.add("invalid"); valid = false; firstMsg = firstMsg || "Nama pembeli wajib diisi."; }
     if(po.memberId === "__custom"){
-      if(!po.customName){ fieldCustom.classList.add("invalid"); valid = false; firstMsg = firstMsg || "Nama idol custom wajib diisi."; }
+      if(!po.customName){ fieldCustom.classList.add("invalid"); valid = false; firstMsg = firstMsg || "Nama idol wajib diisi."; }
       else idolLabel = po.customName.toUpperCase();
     } else if(po.memberId){
       idolLabel = getMember(po.memberId).stage;
     } else {
       fieldMember.classList.add("invalid"); valid = false;
-      firstMsg = firstMsg || "Silakan pilih idol yang ingin dipesan, atau pilih \"Lainnya\" dan tulis namanya.";
+      firstMsg = firstMsg || "Silakan pilih idol yang ingin dipesan, atau pilih \"ENHYPEN / CORTIS / lainnya\" dan tulis namanya.";
     }
     const qtyOk = handleQtyInput(true);
     if(!qtyOk){ valid = false; firstMsg = firstMsg || qtyError.textContent; }
